@@ -1,0 +1,245 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background-primary: #F4F5FB;
+    --background-secondary: #FFFFFF;
+    --color-brand: #CA3884;
+    --color-brand-hover: #A52C6B;
+    --color-danger: #C93847;
+    --always-white: #FFFFFF;
+
+    --content-primary: #080B12;
+    --content-secondary: #374151;
+    --content-tertiary: #9CA3AF;
+
+    --border-primary: #D1D5DB;
+    --border-hover: #B9C2D0;
+
+    --fw-base: 400;
+    --fw-md: 500;
+    --fw-bold: 800;
+
+    --fs-sm: 0.875rem;
+    --fs-base: 1rem;
+    --fs-lg: 1.25rem;
+    --fs-xl: 1.5rem;
+    --fs-2xl: 2.5rem;
+}
+
+html {
+    font-family: "Inter", sans-serif;
+}
+
+body {
+    background-color: var(--background-primary);
+    min-height: 100vh;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+}
+
+
+.logo {
+    display: none;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.title {
+    font-size: var(--fs-xl);
+    line-height: 2rem;
+    color: var(--content-primary);
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2.75rem;
+}
+
+input[type=text] {
+    display: flex;
+    align-items: center;
+    padding: 0 1.2rem;
+    width: 100%;
+    height: 3rem;
+    background: var(--background-secondary);
+    border: 2px solid var(--border-primary);
+    border-radius: 0.75rem;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--color-brand-hover);
+}
+
+
+.btn-add {
+    cursor: pointer;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 3rem;
+    width: 100%;
+    background: var(--color-brand);
+    color: var(--always-white);
+    border-radius: 0.75rem;
+    font-size: var(--fs-base);
+    font-weight: var(--fw-md);
+    transition: background 0.2s;
+}
+
+.btn-add:hover {
+    background: var(--color-brand-hover);
+}
+
+.btn-link {
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-md);
+    line-height: 1rem;
+    color: var(--color-brand);
+}
+
+.btn-delete {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+
+.list-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem;
+    background-color: var(--background-secondary);
+    border-radius: 0.75rem;
+}
+
+.container-checkbox {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: var(--content-secondary);
+}
+
+.container-checkbox input {
+    display: none;
+}
+
+.checkmark {
+    height: 1rem;
+    width: 1rem;
+    border: 2px solid var(--border-primary);
+    border-radius: 0.35rem;
+    margin-right: 0.8rem;
+    display: inline-block;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.checkmark:hover {
+    border-color: var(--border-hover);
+}
+
+.container-checkbox input:checked~.checkmark {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 4px;
+    top: 1px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--always-white);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.container-checkbox input:checked~.checkmark:after {
+    display: block;
+}
+
+.done {
+    text-decoration: line-through;
+}
+
+.alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem;
+    width: 100%;
+    background: var(--color-danger);
+    border-radius: 0.75rem;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-1.5rem);
+    transition: all 0.4s ease;
+}
+
+.alert:not(.hide) {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.alert-text {
+    display: flex;
+    color: var(--always-white);
+    gap: 0.5rem;
+}
+
+.hide {
+    display: none;
+}
+
+@media (min-width: 80em) {
+    body {
+        display: grid;
+        grid-template-rows: 10vh 90vh;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    .form-container {
+        display: grid;
+        grid-template-columns: 3fr 1fr;
+        align-items: center;
+    }
+}

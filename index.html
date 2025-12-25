@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compras da semana</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="assets/images/logo.png" alt="Logo">
+        </div>
+    </header>
+
+    <main>
+        <div class="header">
+            <button class="btn-link">
+                Voltar
+            </button>
+
+            <h1 class="title">Compras da semana</h1>
+        </div>
+
+        <div>
+            <form action="" class="form-container">
+                <input type="text" placeholder="Adicione um novo item" id="newItem">
+                <button class="btn-add" id="btn-add">Adicionar item</button>
+            </form>
+
+
+            <div class="list-group" id="list-group">
+
+                <div class="list-item">
+                    <label class="container-checkbox">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        <span class="text-item">Pão de forma</span>
+                    </label>
+
+                    <button class="btn-delete">
+                        <img src="/assets/icons/trash.svg" alt="Ícone de Lixeira">
+
+                    </button>
+                </div>
+
+                <div class="list-item">
+                    <label class="container-checkbox">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        <span class="text-item">Café preto</span>
+                    </label>
+
+                    <button class="btn-delete">
+                        <img src="/assets/icons/trash.svg" alt="Ícone de Lixeira">
+
+                    </button>
+                </div>
+
+
+                <div class="list-item">
+                    <label class="container-checkbox">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        <span class="text-item">Suco de laranja</span>
+                    </label>
+
+                    <button class="btn-delete">
+                        <img src="/assets/icons/trash.svg" alt="Ícone de Lixeira">
+
+                    </button>
+                </div>
+
+                <div class="list-item">
+                    <label class="container-checkbox">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        <span class="text-item">Bolacha</span>
+                    </label>
+
+                    <button class="btn-delete">
+                        <img src="/assets/icons/trash.svg" alt="Ícone de Lixeira">
+
+                    </button>
+                </div>
+
+                <div class="alert hide" id="alert">
+                    <div class="alert-text">
+                        <img src="/assets/icons/warning-circle-filled.svg" alt="Ícone de Aviso">
+                        <p>O item foi removido da lista</p>
+                    </div>
+
+                    <button class="btn-delete">
+                        <img src="/assets/icons/delete-small.svg" alt="Ícone de Deleção">
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
